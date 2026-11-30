@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Penghitung BMI</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Penghitung BMI</h1>
+      <p class="sub">Masukkan data kamu, hasilnya langsung muncul.</p>
+
+      <form id="form" novalidate>
+        <fieldset id="box-gender">
+          <legend>Jenis kelamin</legend>
+          <div class="gender">
+            <input type="radio" name="gender" id="g-male" value="Cowok" />
+            <label for="g-male">Cowok</label>
+            <input type="radio" name="gender" id="g-female" value="Cewek" />
+            <label for="g-female">Cewek</label>
+          </div>
+          <p class="error" id="err-gender"></p>
+        </fieldset>
+
+        <div class="field" id="box-weight">
+          <label for="weight">Berat (kg)</label>
+          <input
+            type="text"
+            id="weight"
+            inputmode="decimal"
+            autocomplete="off"
+          />
+          <p class="error" id="err-weight"></p>
+        </div>
+
+        <div class="field" id="box-height">
+          <label for="height">Tinggi (cm)</label>
+          <input
+            type="text"
+            id="height"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+          <p class="error" id="err-height"></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Hitung BMI</button>
+          <button type="button" class="secondary" id="btn-reset">Reset</button>
+        </div>
+      </form>
+
+      <section id="result" hidden>
+        <div class="result-head">
+          <span class="num" id="bmi-num"></span>
+          <span class="cat" id="bmi-cat"></span>
+        </div>
+        <p class="meta" id="bmi-gender"></p>
+
+        <div class="scale">
+          <div class="bar"><i></i><i></i><i></i><i></i></div>
+          <div class="marker" id="marker"></div>
+          <div class="ticks">
+            <span>Kurus</span><span>Normal</span><span>Gemuk</span
+            ><span>Obesitas</span>
+          </div>
+        </div>
+
+        <p class="note">
+          Rasio berat terhadap tinggi. Hanya indikator, bukan diagnosis.
+        </p>
+      </section>
+
+      <section id="hist-wrap" hidden>
+        <h2>Riwayat</h2>
+        <ul id="history"></ul>
+      </section>
+    </main>
+
+    <div id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
