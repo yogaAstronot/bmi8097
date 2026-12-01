@@ -4,16 +4,92 @@ var riwayat = [];
 var toastTimer = null;
 
 var COLORS = { 'Kurus': '#2196f3', 'Normal': '#4caf50', 'Gemuk': '#ff9800', 'Obesitas': '#f44336' };
-function categoryColor(cat) { return COLORS[cat] || '#7b1fa2'; }
+function categoryColor(cat) { return COLORS[cat] || '#4b4b4b'; }
 
-// Input berat: angka, koma/titik, maksimal 2 desimal
+
+var SARAN = {
+  'Kurus': {
+    aktivitas: [
+      'Latihan beban ringan 2-3 kali seminggu untuk membangun otot.',
+      'Jalan santai atau yoga, jangan berlebihan supaya energi tidak terbuang banyak.',
+      'Cukup tidur, karena otot tumbuh saat istirahat.'
+    ],
+    makan: [
+      'Makan teratur 3 kali sehari, ditambah camilan bergizi seperti kacang, pisang, atau yogurt.',
+      'Cukupi protein dari telur, ikan, tempe, tahu, atau ayam.',
+      'Tambahkan lemak sehat seperti alpukat dan kacang-kacangan.'
+    ],
+    ekstra: 'Kalau berat badan sulit naik meski sudah makan cukup, sebaiknya periksa ke dokter.'
+  },
+  'Normal': {
+    aktivitas: [
+      'Pertahankan aktivitas fisik sedang sekitar 150 menit per minggu, misalnya jalan cepat atau bersepeda.',
+      'Selingi dengan latihan kekuatan 2 kali seminggu.',
+      'Kurangi duduk terlalu lama, berdiri dan bergerak tiap satu jam.'
+    ],
+    makan: [
+      'Pertahankan pola makan seimbang: karbohidrat, protein, sayur, dan buah.',
+      'Perbanyak sayur dan buah, kurangi minuman manis.',
+      'Minum air putih yang cukup sepanjang hari.'
+    ],
+    ekstra: 'Berat badanmu sudah di rentang yang sehat, tinggal dijaga kebiasaannya.'
+  },
+  'Gemuk': {
+    aktivitas: [
+      'Mulai dari jalan kaki 30 menit hampir setiap hari, lalu naikkan pelan-pelan.',
+      'Coba renang atau bersepeda yang lebih ringan untuk sendi.',
+      'Tambahkan latihan kekuatan 2 kali seminggu supaya otot terjaga.'
+    ],
+    makan: [
+      'Kurangi minuman manis, gorengan, dan camilan olahan.',
+      'Isi separuh piring dengan sayur, sisanya protein dan karbohidrat.',
+      'Makan pelan-pelan dan perhatikan porsi, tanpa melewatkan waktu makan.'
+    ],
+    ekstra: 'Turunkan berat badan secara bertahap, tidak perlu terburu-buru.'
+  },
+  'Obesitas': {
+    aktivitas: [
+      'Mulai dari aktivitas ringan seperti jalan kaki 10-15 menit, lalu tambah durasinya sedikit demi sedikit.',
+      'Pilih olahraga yang ramah sendi, seperti berenang atau bersepeda santai.',
+      'Hindari memaksakan diri di awal, konsistensi lebih penting daripada intensitas.'
+    ],
+    makan: [
+      'Kurangi minuman manis, makanan cepat saji, dan gorengan.',
+      'Perbanyak sayur, buah, dan sumber protein tanpa banyak minyak.',
+      'Atur porsi dan jadwal makan yang teratur.'
+    ],
+    ekstra: 'Sebaiknya konsultasi ke dokter atau ahli gizi untuk rencana yang aman dan sesuai kondisimu.'
+  }
+};
+
+var SARAN_GENDER = {
+  'Cowok': 'Tips: jangan lupa cukupi asupan protein dan serat, dan jaga kebiasaan olahraga secara rutin.',
+  'Cewek': 'Tips: perhatikan asupan zat besi dan kalsium dari sayur hijau, ikan, tempe, dan susu atau produk olahannya.'
+};
+
+function renderList(id, items) {
+  var ul = document.getElementById(id);
+  ul.innerHTML = '';
+  items.forEach(function (t) {
+    var li = document.createElement('li');
+    li.textContent = t;
+    ul.appendChild(li);
+  });
+}
+
+function showSaran(cat, gender) {
+  var s = SARAN[cat];
+  renderList('saran-aktivitas', s.aktivitas);
+  renderList('saran-makan', s.makan);
+  document.getElementById('saran-gender').textContent = s.ekstra + ' ' + SARAN_GENDER[gender];
+}
+
 weightEl.addEventListener('input', function () {
   var cleaned = weightEl.value.replace(/[^0-9.,]/g, '');
   var m = cleaned.match(/^\d+[.,]?\d{0,2}/);
   weightEl.value = m ? m[0] : '';
 });
 
-// Input tinggi: hanya angka
 heightEl.addEventListener('input', function () {
   heightEl.value = heightEl.value.replace(/\D/g, '');
 });
@@ -104,6 +180,7 @@ function calculate() {
   catEl.textContent = cat;
   catEl.style.color = categoryColor(cat);
   document.getElementById('bmi-gender').textContent = gender;
+  showSaran(cat, gender);
   document.getElementById('result').hidden = false;
 
   var pct = Math.max(0, Math.min(1, (result - 10) / 30)) * 100;
@@ -133,3 +210,7 @@ document.getElementById('form').addEventListener('submit', function (e) {
   calculate();
 });
 document.getElementById('btn-reset').addEventListener('click', clearAll);
+
+document.getElementById('btn-close').addEventListener('click', function () {
+  document.getElementById('result').hidden = true;
+});

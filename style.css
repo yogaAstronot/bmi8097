@@ -1,10 +1,10 @@
 :root {
-  --accent: #7b1fa2;
-  --accent-dark: #61177f;
-  --bg: #faf8f5;
-  --line: #ddd8d2;
-  --text: #25222a;
-  --muted: #6f6a75;
+  --accent: #4b4b4b;
+  --accent-dark: #333333;
+  --bg: #f5f5f5;
+  --line: #d6d6d6;
+  --text: #222222;
+  --muted: #6b6b6b;
   --err: #b3261e;
 }
 
@@ -57,7 +57,7 @@ input[type="text"]:focus { outline: 2px solid var(--accent); outline-offset: -1p
   font-weight: 400;
   transition: background .15s, border-color .15s, color .15s;
 }
-.gender label:hover { border-color: #b9b2bf; }
+.gender label:hover { border-color: #b0b0b0; }
 .gender input:checked + label { background: var(--accent); border-color: var(--accent); color: #fff; }
 .gender input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -77,13 +77,8 @@ button {
 .primary { flex: 1; background: var(--accent); color: #fff; border: 1px solid var(--accent); }
 .primary:hover { background: var(--accent-dark); }
 .secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
-.secondary:hover { background: #f0ece7; }
+.secondary:hover { background: #ebebeb; }
 
-#result {
-  margin-top: 36px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
 .result-head { display: flex; align-items: baseline; gap: 12px; }
 .num { font-size: 40px; font-weight: 650; letter-spacing: -.02em; }
 .cat { font-size: 17px; font-weight: 600; }
@@ -150,3 +145,67 @@ li button:hover { color: var(--err); }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 [hidden] { display: none !important; }
+
+.saran { margin-top: 24px; }
+.saran h3 { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 4px; }
+.saran ul { list-style: disc; padding-left: 20px; }
+.saran li { display: list-item; padding: 3px 0; border: 0; font-size: 14px; }
+.tips { margin: 14px 0 0; padding: 10px 12px; background: #e9e9e9; border-radius: 6px; font-size: 13px; }
+
+/* Pop up hasil */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .45);
+  animation: fade .15s ease-out;
+}
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+  animation: naik .2s ease-out;
+}
+.dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 24px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.dialog-body { padding: 20px 24px; overflow-y: auto; }
+.dialog-foot { padding: 12px 24px 18px; border-top: 1px solid var(--line); }
+.dialog-foot button { width: 100%; }
+.close {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1;
+}
+.close:hover { background: #ebebeb; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes naik { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Warna pilihan gender */
+#g-male + label { background: #e3f2fd; border-color: #90caf9; color: #1565c0; }
+#g-female + label { background: #fce4ec; border-color: #f48fb1; color: #ad1457; }
+#g-male + label:hover { background: #d2e9fb; }
+#g-female + label:hover { background: #f9d3e0; }
+#g-male:checked + label { background: #1e88e5; border-color: #1e88e5; color: #fff; }
+#g-female:checked + label { background: #d81b60; border-color: #d81b60; color: #fff; }
